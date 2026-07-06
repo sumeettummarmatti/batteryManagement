@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import torch; print\\('torch', torch.__version__, 'cuda', torch.cuda.is_available\\(\\)\\)\")",
+      "Bash(python -c \"import numpy, scipy, matplotlib; print\\('numpy', numpy.__version__, 'scipy', scipy.__version__\\)\")",
+      "Bash(python config.py)",
+      "Bash(python -m src.geometry)",
+      "Bash(python -m src.sampling)",
+      "Bash(python -m src.cfd_solver)",
+      "Bash(python -c ' *)",
+      "Bash(python generate_dataset.py --n-samples 3 --out-dir data_test --device cpu)",
+      "Bash(python src/deepedh.py)",
+      "Bash(python -m src.deepedh)",
+      "Bash(python train.py --data-dir data_test --epochs 3 --batch-size 2 --device cuda)",
+      "Bash(python -c \"import matplotlib; import numpy as np; print\\('matplotlib', matplotlib.__version__\\); import torch; print\\('torch', torch.__version__\\)\")",
+      "Bash(python infer.py --data-dir data_test --sample-idx 0 --no-show --save-dir results_test)",
+      "Bash(python visualize_cfd.py --n-designs 4 --device cuda --save-dir results --no-show)",
+      "Bash(del *)",
+      "Bash(python train.py --data-dir data --epochs 2 --batch-size 2 --device cuda)"
+    ]
+  }
+}
